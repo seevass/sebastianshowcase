@@ -101,7 +101,7 @@ function Taskbar() {
             </Text>
           </Button>
 
-          {startOpen && <StartMenu />}
+          {startOpen && <StartMenu onClose={() => setStartOpen(false)} />}
         </div>
 
         <nav className="taskbar-links">
