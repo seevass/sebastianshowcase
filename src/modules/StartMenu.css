@@ -179,7 +179,7 @@
 .start-menu-divider {
   height: 2px;
   margin: 4px 2px;
-  background: var(--sub-blue-color);
+  background: var(--main-blue-color);
 }
 
 /* ---------- rows ---------- */

@@ -12,9 +12,15 @@ import HomeAbout from "../modules/HomeAbout";
 import WatchPage from "../modules/WatchPage";
 
 import { useIsDesktop } from "../theme";
+import LinkList from "../modules/LinkList";
+
+const ASIDE_MIN = 300;
+const ASIDE_MAX = 400;
+const ASIDE_SHARE = 35;
+const BURGER_SPACE = 64;
 
 function Homepage() {
-  const [opened, { toggle }] = useDisclosure(false);
+  const [opened, { toggle, close }] = useDisclosure(false);
   const isDesktop = useIsDesktop();
 
   return (
@@ -28,65 +34,110 @@ function Homepage() {
           breakpoint: "lg",
           collapsed: { mobile: !opened },
         }}
+        aside={{
+          width: {
+            base: `clamp(${ASIDE_MIN}px, ${ASIDE_SHARE}vw, ${ASIDE_MAX}px)`,
+            lg: 300,
+          },
+          breakpoint: "sm",
+          collapsed: { mobile: true },
+        }}
         withBorder={false}
-        aside={{ width: 400, breakpoint: "lg", collapsed: { mobile: true } }}
       >
-        {/* TODO: allow to close the burger menu when clicking outside of it */}
         <Burger
           opened={opened}
           onClick={toggle}
           hiddenFrom="lg"
-          size="var(--ui-burger-size)"
           pos="fixed"
           top="var(--ui-header-pad)"
           left="var(--ui-header-pad)"
           style={{ zIndex: 300 }}
         />
+
+        {opened && !isDesktop && (
+          <button
+            type="button"
+            onClick={close}
+            aria-label="Close navigation"
+            style={{
+              position: "fixed",
+              inset: 0,
+              zIndex: 99,
+              border: 0,
+              padding: 0,
+              background: "rgba(0, 0, 0, 0.35)",
+              cursor: "pointer",
+            }}
+          />
+        )}
+
         <AppShell.Navbar className="navBar" p="sm">
+          <Box hiddenFrom="lg" h={BURGER_SPACE} />
+
           <Window
             title="namecard.txt"
             scroll={false}
             minWidth="222px"
             minHeight="90px"
-            bg="var(--main-blue-color)"
             maxHeight="200px"
+            bg="var(--main-blue-color)"
           >
             <Box p="sm">
               <HomeAbout />
             </Box>
           </Window>
+          <Space h="md" />
+          {isDesktop && <ActivityWindows />}
 
-          {isDesktop && (
-            <>
-              <Space h="md" />
-              <ActivityWindows />
-            </>
+          {!isDesktop && (
+            <Window
+              title="links-explorer.exe"
+              width="100%"
+              bg="var(--main-white-color)"
+              style={{ resize: "none" }}
+            >
+              <LinkList
+                address="P:\Links"
+                toolbarColor="var(--main-blue-color)"
+              />
+            </Window>
           )}
         </AppShell.Navbar>
+
         <AppShell.Main className="main">
-          <Box p="sm">
+          <Box p="sm" pt={{ base: 128, lg: "sm" }}>
+            <Box hiddenFrom="lg" h={BURGER_SPACE} />
             <Window
               title="browser-explorer.exe"
               width="100%"
               minWidth="310px"
               minHeight="395px"
               bg="var(--main-white-color)"
-              scroll={false}
+              scroll={!isDesktop}
               style={{
-                maxHeight: isDesktop
-                  ? "calc(100dvh - 56px)"
-                  : "calc(100dvh - 136px)",
+                maxHeight: isDesktop ? "calc(100dvh - 56px)" : "70dvh",
               }}
             >
               <WatchPage />
             </Window>
 
-            <Space h="sm" hiddenFrom="lg" />
-
-            {!isDesktop && <ActivityWindows />}
+            {!isDesktop && (
+              <>
+                <Space h="sm" />
+                <ActivityWindows />
+              </>
+            )}
           </Box>
         </AppShell.Main>
-        <AppShell.Aside visibleFrom="lg" className="aside" p="sm">
+
+        <AppShell.Aside
+          visibleFrom="sm"
+          className="aside"
+          p="sm"
+          style={{ zIndex: 98 }}
+        >
+          <Box hiddenFrom="lg" h={BURGER_SPACE} />
+
           <Window
             title="tattoo.gif"
             width="100%"
@@ -97,12 +148,13 @@ function Homepage() {
             <Image
               src={images.tattoovertical}
               alt=""
-              w={350}
+              w={{ base: "100%", lg: 275 }}
               h="auto"
               maw="none"
             />
           </Window>
         </AppShell.Aside>
+
         <AppShell.Footer className="footer">
           {isDesktop && (
             <Box h="100%">

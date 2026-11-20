@@ -12,9 +12,18 @@ interface FolderProps {
   address: string;
   items: Project[];
   toolbarColor?: string;
+  minHeight?: string; // smallest the window can be resized to
+  maxHeight?: string; // largest the window can be resized to
 }
 
-function Folder({ title, address, items, toolbarColor }: FolderProps) {
+function Folder({
+  title,
+  address,
+  items,
+  toolbarColor,
+  minHeight = "230px",
+  maxHeight = "300px",
+}: FolderProps) {
   const { setSelectedId } = useProject();
 
   return (
@@ -22,9 +31,8 @@ function Folder({ title, address, items, toolbarColor }: FolderProps) {
       <Window
         title={title}
         width="100%"
-        minHeight="230px"
         minWidth="100%"
-        maxHeight="300px"
+        style={{ minHeight, maxHeight }}
         bg="var(--main-white-color)"
       >
         <ActivityList
@@ -47,12 +55,16 @@ function ActivityWindows() {
         address="P:\Projects"
         items={projectItems}
         toolbarColor="var(--main-hot-pink-color)"
+        minHeight="230px"
+        maxHeight="500px"
       />
       <Folder
         title="passion-explorer.exe"
         address="P:\Passions"
         items={passionItems}
         toolbarColor="var(--main-pink-color)"
+        minHeight="230px"
+        maxHeight="230px"
       />
     </Stack>
   );

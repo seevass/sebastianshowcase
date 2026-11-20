@@ -67,8 +67,4 @@ function MenuItem({
   return <div className={className}>{content}</div>;
 }
 
-export function Divider() {
-  return <div className="start-menu-divider" />;
-}
-
 export default MenuItem;

@@ -17,10 +17,15 @@ function ShutdownScreen({ onWake }: { onWake: () => void }) {
       role="dialog"
       aria-label="Computer is off"
     >
-      <Text className="shutdown-text">
+      <Text
+        className="shutdown-text"
+        fz="xl"
+        fw={700}
+        c="var(--main-white-color)"
+      >
         It is now safe to turn off your computer.
       </Text>
-      <Text className="shutdown-hint">
+      <Text className="shutdown-hint" fz="sm" c="var(--blended-bg-color)">
         Click anywhere or press a key to turn it back on
       </Text>
     </div>,

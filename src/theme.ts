@@ -1,8 +1,8 @@
 import { createTheme, mergeThemeOverrides } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 
-// Wide desktop = 1510px and up. Mobile/smaller layouts = below that.
-const WIDE_LAYOUT_MIN_WIDTH = "1510px";
+// Wide desktop = 1250px and up. Mobile/smaller layouts = below that.
+const WIDE_LAYOUT_MIN_WIDTH = "1250px";
 
 // ---------------------------------------------------------------
 // DESKTOP: all the font settings

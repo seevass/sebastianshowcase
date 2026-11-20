@@ -22,7 +22,7 @@ import {
 import { images } from "../helpers/images";
 import { passionItems, projectItems } from "../helpers/projects";
 import type { Project } from "../helpers/projects";
-import MenuItem, { Divider } from "./MenuItem";
+import MenuItem from "./MenuItem";
 import ShutdownScreen from "./ShutdownScreen";
 import { useProject } from "./ProjectContext";
 import "./StartMenu.css";
@@ -82,7 +82,7 @@ function StartMenu({ onClose }: { onClose: () => void }) {
             <MenuItem key={s.label} icon={s.icon} label={s.label} />
           ))}
 
-          <Divider />
+          <div className="start-menu-divider" />
           <MenuItem
             icon={IconBrandSpotify}
             label="Spotify"
@@ -91,7 +91,7 @@ function StartMenu({ onClose }: { onClose: () => void }) {
           />
 
           <div className="start-menu-spacer" />
-          <Divider />
+          <div className="start-menu-divider" />
           <MenuItem caret label="All Programs" />
         </div>
 
@@ -130,7 +130,7 @@ function StartMenu({ onClose }: { onClose: () => void }) {
             onClick={() => setRecentOpen((open) => !open)}
           />
 
-          <Divider />
+          <div className="start-menu-divider" />
           <MenuItem
             icon={IconBrandGithub}
             label="GitHub"
@@ -139,7 +139,7 @@ function StartMenu({ onClose }: { onClose: () => void }) {
           />
           <MenuItem icon={IconPrinter} label="Printers and Faxes" />
 
-          <Divider />
+          <div className="start-menu-divider" />
           <MenuItem
             icon={IconMail}
             label="Contact Support"
