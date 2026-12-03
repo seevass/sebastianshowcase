@@ -1,5 +1,6 @@
 .fake-ad .window {
   border-color: var(--main-hot-pink-color);
+  /* animation: fake-ad-border 1s steps(1) infinite; */
 }
 
 .fake-ad .window-title {
@@ -55,5 +56,14 @@
   }
   50% {
     transform: translateY(8px);
+  }
+}
+
+@keyframes fake-ad-border {
+  0% {
+    border-color: var(--main-hot-pink-color);
+  }
+  50% {
+    border-color: var(--main-white-color);
   }
 }

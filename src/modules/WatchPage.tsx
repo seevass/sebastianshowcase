@@ -18,14 +18,22 @@ import {
   randomSubset,
   shuffle,
 } from "../helpers/fakeContent";
+import { projectItems } from "../helpers/projects";
 
 function WatchPage() {
-  const { active } = useProject();
+  const { active, setSelectedId } = useProject();
+  const goToRandom = () => {
+    const choices = projectItems.filter((p) => p.id !== active?.id);
+    const pick = choices[Math.floor(Math.random() * choices.length)];
+    if (pick) setSelectedId(pick.id);
+  };
   const comments = useMemo(
     () => (active ? randomSubset(COMMENTS, 1) : []),
     [active?.id],
   );
   const related = useMemo(() => shuffle(RECOMMENDED), [active?.id]);
+
+  const BASE_PATH = "/sebastianshowcase";
 
   const url = active
     ? `http://www.seabass.tv/watch?v=${active.id}`
@@ -65,39 +73,41 @@ function WatchPage() {
           <div className="watch-player">
             <TvPlayer />
           </div>
-
-          <Text className="watch-title" fz="lg" fw={700}>
+          <Text className="watch-title" fz="xl" fw={700}>
             {active?.name ?? "Choose a Project!"}
           </Text>
 
           <div className="watch-channel">
-            <img
-              className="watch-avatar"
-              src={images.profilePic}
-              alt="Profile"
-            />
-            <Text fw={700} ff="Franklin Gothic">
-              Sebastian Cruz
-            </Text>
+            <a className="watch-channel-link" href={`${BASE_PATH}#aboutme`}>
+              <img className="watch-avatar" src={images.profilePic} alt="" />
+              <Text
+                className="watch-channel-name"
+                fw={700}
+                ff="Franklin Gothic"
+                fz="lg"
+              >
+                Sebastian Cruz
+              </Text>
+            </a>
             <button
               className="watch-open"
               disabled={!active}
               onClick={() => active && openProject(active)}
             >
-              Open project
+              <Text fz="lg" component="span">
+                {active ? "Open project" : "Open project"}
+              </Text>
             </button>
           </div>
-
           <div className="watch-description">
             <div>
               {active?.description ??
-                "Click a project in the explorer to watch it here."}
+                "Select a project in the left-side explorer to watch it here!"}
             </div>
             {active && (
               <div className="watch-tags">Tags: {active.tags.join(" ")}</div>
             )}
           </div>
-
           <div className="watch-comments" aria-hidden="true">
             <Text
               className="watch-comments-title"
@@ -121,10 +131,14 @@ function WatchPage() {
             ))}
           </div>
         </div>
-
-        <aside className="watch-related" aria-hidden="true">
+        <aside className="watch-related">
           {related.slice(0, 10).map((r) => (
-            <div key={r.title} className="watch-rec">
+            <div
+              key={r.title}
+              className="watch-rec"
+              onClick={goToRandom}
+              title="Watch a random project"
+            >
               <div
                 className="watch-rec-thumb"
                 style={{ background: r.color }}

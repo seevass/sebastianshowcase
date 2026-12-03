@@ -61,6 +61,7 @@
   touch-action: manipulation; /* no double-tap zoom delay on phones */
   outline: none;
   height: 24px;
+  cursor: pointer;
 }
 
 .explorer-item:hover,
