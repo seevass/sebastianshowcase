@@ -28,7 +28,6 @@
   text-overflow: ellipsis;
 }
 
-/* ---------- fake site header ---------- */
 .watch-header {
   display: grid;
   grid-template-columns: 1fr minmax(90px, 450px) 1fr;
@@ -42,7 +41,7 @@
 }
 
 .watch-logo {
-  justify-self: start; /* logo stays in the left column */
+  justify-self: start;
   pointer-events: auto;
   position: relative;
   top: 2px;
@@ -65,7 +64,6 @@
   border: 2px solid var(--sub-blue-color);
 }
 
-/* ---------- body: one column, two when the window is wide ---------- */
 .watch-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -84,17 +82,18 @@
 
 @container (min-width: 990px) {
   .watch-body {
-    grid-template-columns: minmax(0, 1fr) clamp(300px, 33%, 500px);
+    grid-template-columns: minmax(0, 1fr) clamp(300px, 33%, 450px);
   }
   .watch-related {
     display: flex;
   }
 }
 
-/* ---------- title, channel row ---------- */
-
 .watch-player {
   position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   width: 100%;
   background: var(--main-blue-color);
 }
@@ -148,7 +147,7 @@
 }
 
 .watch-open:not(:disabled):hover {
-  animation-play-state: paused;
+  animation: none;
 }
 
 @keyframes watch-open-bounce {
@@ -156,7 +155,7 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(4px);
+    transform: translateY(-2px);
   }
 }
 
@@ -209,17 +208,16 @@
   font-weight: 700;
 }
 
-/* ---------- fake recommended videos ---------- */
 .watch-rec {
   display: flex;
   gap: 8px;
   padding: 4px;
-  pointer-events: auto; /* the column is inert, this turns the row back on */
+  pointer-events: auto;
   cursor: pointer;
 }
 
 .watch-rec-thumb {
-  width: clamp(72px, 22cqw, 250px);
+  width: clamp(72px, 22cqw, 300px);
   aspect-ratio: 16 / 9;
   flex-shrink: 0;
 }

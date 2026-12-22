@@ -7,7 +7,14 @@ function TvPlayer() {
   const { active } = useProject();
 
   return (
-    <div style={{ display: "grid", width: "100%", justifyItems: "center" }}>
+    <div
+      style={{
+        display: "grid",
+        width: "85%",
+        height: "100%",
+        justifyItems: "center",
+      }}
+    >
       {/* layer 0: TV body */}
       <Image
         src={images.tvbackground}

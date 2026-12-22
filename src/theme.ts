@@ -19,7 +19,7 @@ export const desktopTheme = createTheme({
     md: "16px",
     lg: "24px",
     xl: "36px",
-    display: "48px",
+    display: "64px",
   },
 
   // Consistent gaps and padding

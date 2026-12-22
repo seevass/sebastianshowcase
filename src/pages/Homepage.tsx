@@ -30,14 +30,14 @@ function Homepage() {
         header={{ height: 0 }}
         footer={{ height: { base: 0, lg: 40 } }}
         navbar={{
-          width: 300,
+          width: 350,
           breakpoint: "lg",
           collapsed: { mobile: !opened },
         }}
         aside={{
           width: {
             base: `clamp(${ASIDE_MIN}px, ${ASIDE_SHARE}vw, ${ASIDE_MAX}px)`,
-            lg: 300,
+            lg: 350,
           },
           breakpoint: "sm",
           collapsed: { mobile: true },
@@ -71,36 +71,47 @@ function Homepage() {
           />
         )}
 
-        <AppShell.Navbar className="navBar" p="sm">
+        <AppShell.Navbar
+          className="navBar"
+          p="sm"
+          style={{ display: "flex", flexDirection: "column" }}
+        >
           <Box hiddenFrom="lg" h={BURGER_SPACE} />
 
           <Window
             title="namecard.txt"
             scroll={false}
-            minWidth="222px"
-            minHeight="90px"
-            maxHeight="200px"
+            minWidth={!isDesktop ? "290px" : "100%"}
+            minHeight="110px"
+            maxHeight={isDesktop ? undefined : "500px"}
             bg="var(--main-blue-color)"
+            style={isDesktop ? { flex: 1, resize: "none" } : undefined}
           >
             <Box p="sm">
               <HomeAbout />
             </Box>
           </Window>
-          <Space h="md" />
-          {isDesktop && <ActivityWindows />}
+
+          {isDesktop && (
+            <Box pt="md" style={{ flexShrink: 0 }}>
+              <ActivityWindows />
+            </Box>
+          )}
 
           {!isDesktop && (
-            <Window
-              title="links-explorer.exe"
-              width="100%"
-              bg="var(--main-white-color)"
-              style={{ resize: "none" }}
-            >
-              <LinkList
-                address="P:\Links"
-                toolbarColor="var(--main-blue-color)"
-              />
-            </Window>
+            <Box pt="md">
+              <Window
+                title="links-explorer.exe"
+                width="100%"
+                bg="var(--main-white-color)"
+                style={{ resize: "none" }}
+              >
+                <LinkList
+                  address="P:\Links"
+                  toolbarColor="var(--main-blue-color)"
+                />
+              </Window>
+            </Box>
           )}
         </AppShell.Navbar>
 
@@ -148,7 +159,7 @@ function Homepage() {
             <Image
               src={images.tattoovertical}
               alt=""
-              w={{ base: "100%", lg: 275 }}
+              w={{ base: "100%", lg: 325 }}
               h="auto"
               maw="none"
             />
