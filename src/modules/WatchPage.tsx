@@ -11,7 +11,7 @@ import "./WatchPage.css";
 import RedactedText from "./RedactedText";
 import { Text } from "@mantine/core";
 import { images } from "../helpers/images";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import {
   COMMENTS,
   RECOMMENDED,
